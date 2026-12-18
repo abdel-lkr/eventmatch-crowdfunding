@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EventMatch — Ta fête, un seul pack | Campagne de crowdfunding</title>
+  <meta name="description" content="Salle, traiteur, musique, déco, photo, bar : on ne réserve plus des prestataires, on réserve une équipe. Un pack, un acompte à Bruxelles." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --encre: #121230;
+      --creme: #F2F2EE;
+      --blanc: #FFFFFF;
+      --cobalt: #2340F5;
+      --jaune: #FFD23F;
+      --rose: #FF8FC8;
+      --border: #E5E7EB;
+      --muted: #5B6075;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--encre);
+      background: #FAFAF9;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .u { font-family: 'Unbounded', sans-serif; letter-spacing: -0.04em; }
+
+    /* Top Nav */
+    .topbar {
+      background: var(--blanc);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--encre);
+    }
+    .dots { display: inline-flex; gap: 4px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; }
+    .brand-name { font-weight: 800; font-size: 19px; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .nav-links a { color: var(--encre); text-decoration: none; }
+    .nav-links a:hover { color: var(--cobalt); }
+    .btn-cta {
+      background: var(--cobalt);
+      color: var(--blanc);
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-cta:hover { background: #1A32CC; }
+
+    /* Hero */
+    .hero-wrap {
+      background: var(--blanc);
+      border-bottom: 1px solid var(--border);
+      padding: 36px 20px 32px;
+    }
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .hero-header {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 28px;
+    }
+    .hero-header h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .hero-header p {
+      font-size: 17px;
+      color: var(--muted);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .media-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--encre);
+      cursor: pointer;
+    }
+    .media-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .play-btn {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(18, 18, 48, 0.14);
+      border: none;
+      width: 100%;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .play-btn:hover { background: rgba(18, 18, 48, 0.26); }
+    .play-circle {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: var(--blanc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(18, 18, 48, 0.25);
+    }
+    .play-triangle {
+      width: 0;
+      height: 0;
+      margin-left: 6px;
+      border-top: 15px solid transparent;
+      border-bottom: 15px solid transparent;
+      border-left: 24px solid var(--cobalt);
+    }
+    .play-label {
+      margin-top: 10px;
+      background: var(--encre);
+      color: var(--blanc);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+    .media-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .stats-card {
+      background: var(--blanc);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .goal-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .goal-amount {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--encre);
+    }
+    .goal-target {
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: var(--creme);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: var(--cobalt);
+      border-radius: 999px;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .meta-item strong { display: block; font-size: 20px; color: var(--encre); }
+    .meta-item span { font-size: 13px; color: var(--muted); }
+    .btn-block {
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+    .video-direct {
+      display: block;
+      text-align: center;
+      font-size: 13px;
+      color: var(--cobalt);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .video-direct:hover { text-decoration: underline; }
+    .hero-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-top: 16px;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .pill {
+      background: var(--creme);
+      color: var(--encre);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+
+    /* Main 2-column content */
+    .main-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .story section { margin-bottom: 44px; }
+    .story h2 {
+      font-size: 24px;
+      margin-bottom: 16px;
+      color: var(--encre);
+    }
+    .story p {
+      font-size: 16px;
+      margin-bottom: 14px;
+      color: #262940;
+    }
+    .story img {
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      display: block;
+      margin: 18px 0;
+    }
+
+    /* Rewards column (Le Sens du Poil style) */
+    .rewards-col h2 {
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+    .rewards-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .reward-card {
+      background: var(--blanc);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 16px rgba(18, 18, 48, 0.04);
+    }
+    .reward-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: contain;
+      background: var(--blanc);
+      display: block;
+    }
+    .reward-body {
+      padding: 6px 22px 22px;
+    }
+    .reward-price {
+      text-align: center;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--cobalt);
+      margin-bottom: 4px;
+    }
+    .reward-title {
+      text-align: center;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--encre);
+      margin-bottom: 12px;
+    }
+    .reward-btn {
+      width: 100%;
+      padding: 10px 16px;
+      background: var(--creme);
+      color: var(--encre);
+      border: none;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      margin-bottom: 14px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .reward-btn:hover { background: var(--cobalt); color: var(--blanc); }
+    .reward-desc {
+      font-size: 14.5px;
+      color: #2F334D;
+      line-height: 1.55;
+    }
+    .reward-desc p { margin-bottom: 8px; }
+    .reward-desc p:last-child { margin-bottom: 0; }
+    .reward-footer {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #F0F0EC;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .stock-tag {
+      background: var(--creme);
+      color: var(--encre);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--encre);
+      color: var(--blanc);
+      padding: 28px 20px;
+      text-align: center;
+      font-size: 14px;
+    }
+    footer a { color: var(--jaune); text-decoration: none; font-weight: 600; }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 18, 48, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--blanc);
+      border-radius: 20px;
+      max-width: 440px;
+      width: 100%;
+      padding: 28px;
+      text-align: center;
+    }
+    .modal h3 { font-size: 20px; margin-bottom: 10px; }
+    .modal p { font-size: 15px; color: var(--muted); margin-bottom: 20px; }
+
+    @media (max-width: 880px) {
+      .hero-grid, .main-wrap { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="dots">
+          <span class="dot" style="background:var(--cobalt)"></span>
+          <span class="dot" style="background:var(--jaune)"></span>
+          <span class="dot" style="background:var(--rose)"></span>
+        </span>
+        <span class="u brand-name">eventmatch</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#apropos">À propos</a>
+        <a href="#financement">Financement &amp; paliers</a>
+        <a href="#equipe">L'équipe</a>
+        <a href="#contreparties">Contreparties</a>
+      </nav>
+      <a class="btn-cta" href="#contreparties">Soutenir le projet</a>
+    </div>
+  </header>
+
+  <section class="hero-wrap" id="top">
+    <div class="hero-inner">
+      <div class="hero-header">
+        <h1 class="u">EventMatch — Ta fête, un seul pack</h1>
+        <p>Salle, traiteur, musique, déco, photo, bar : on ne réserve plus des prestataires, on réserve une équipe. Un pack, un acompte à Bruxelles.</p>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <div class="media-box" id="videoBox" onclick="playVideo()">
+            <img src="images/v6_01_couverture.png" alt="EventMatch — On ne réserve plus des prestataires, on réserve une équipe" />
+            <button class="play-btn" type="button" aria-label="Lire la vidéo de présentation">
+              <span class="play-circle"><span class="play-triangle"></span></span>
+              <span class="play-label">Voir la vidéo de présentation</span>
+            </button>
+          </div>
+          <div class="hero-meta-bar">
+            <span class="pill">Bruxelles, Belgique</span>
+            <span class="pill">Technologie &amp; Événementiel</span>
+            <span class="pill">Lancement prévu : avril 2027</span>
+          </div>
+        </div>
+
+        <aside class="stats-card">
+          <div class="goal-row">
+            <span class="u goal-amount">5 000 €</span>
+            <span class="goal-target">Objectif Palier 1</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill"></div></div>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <strong>30 jours</strong>
+              <span>1er fév. – 3 mars 2027</span>
+            </div>
+            <div class="meta-item">
+              <strong>3 paliers</strong>
+              <span>5 000 € · 8 500 € · 12 000 €</span>
+            </div>
+          </div>
+          <a class="btn-cta btn-block" href="#contreparties">Choisir une contrepartie (dès 5 €)</a>
+          <a class="video-direct" href="https://youtu.be/kd1aUhBfUBQ" target="_blank" rel="noopener">Ouvrir la vidéo sur YouTube ↗</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-wrap">
+    <article class="story">
+      <section id="apropos">
+        <h2 class="u">À propos de cette collecte</h2>
+        <p><strong>On ne réserve plus des prestataires, on réserve une équipe.</strong></p>
+        <p><em>« Organiser une fête, c’est un deuxième travail. »</em> — C’est ce que presque tout le monde nous a répondu lors de notre enquête terrain à Bruxelles.</p>
+        <p>6 prestataires à chercher, 20 devis à comparer, 5 acomptes… et si l’un annule la veille, tu te débrouilles seul. <strong>Avec EventMatch, tu réserves toute ta fête en un seul pack.</strong></p>
+
+        <img src="images/v6_02_fete_complete.png" alt="Une équipe déjà rodée pour le jour J" />
+
+        <p>Fini les soirées gâchées à courir après le DJ ou le traiteur. <strong>Tu profites de tes invités, notre équipe s’occupe des coulisses.</strong></p>
+
+        <img src="images/v6_03_assistant.png" alt="Comment ça marche — Ta fête prête en 3 étapes" />
+
+        <img src="images/v4_04_comparatif.png" alt="Comparatif organisation autonome vs Pack EventMatch à Bruxelles" />
+
+        <p><strong>Et côté prestataires ?</strong> Nos 60 partenaires bruxellois reçoivent des réservations qualifiées sans démarcher, avec seulement <strong>5 % de commission</strong>.</p>
+      </section>
+
+      <section id="financement">
+        <h2 class="u">À quoi servira le financement</h2>
+        <p><strong>Campagne de 30 jours</strong> (1er février – 3 mars 2027) · <strong>Premières fêtes et contreparties dès avril 2027 à Bruxelles.</strong></p>
+        <p>Si le 1er palier de 5 000 € n’est pas atteint, tu es remboursé intégralement. S’il est dépassé, chaque euro débloque les paliers suivants :</p>
+
+        <img src="images/v4_budget_paliers.png" alt="Utilisation transparente des fonds (camembert) et 3 paliers de financement" />
+      </section>
+
+      <section id="equipe">
+        <h2 class="u">Qui porte la collecte</h2>
+        <img src="images/v4_equipe.png" alt="9 étudiants complémentaires sur le terrain à Bruxelles" />
+        <p>On s’est lancés parce qu’on a tous déjà galéré à organiser un anniversaire, un événement étudiant ou une fête de famille à Bruxelles. On voulait un outil simple, transparent et humain qui rende enfin le plaisir d’organiser une fête.</p>
+        <p><strong>Ton soutien dès les premiers jours est décisif</strong> pour lancer le premier cercle : même un coup de pouce à 5 € ou un partage autour de toi fait toute la différence !</p>
+      </section>
+    </article>
+
+    <aside class="rewards-col" id="contreparties">
+      <h2 class="u">Contreparties</h2>
+      <p class="rewards-sub">9 paliers de 5 € à 500 € · Soutiens EventMatch et rejoins l'aventure à Bruxelles.</p>
+
+      <div class="reward-card">
+        <img class="reward-img" src="images/v5_r1_5e.png" alt="Pour 5 € — Un grand merci !" />
+        <div class="reward-body">
+          <div class="reward-price">Pour 5 €</div>
+          <div class="reward-title">Un grand merci !</div>
+          <button class="reward-btn" onclick="openModal('5 € — Un grand merci !')">+ Choisir</button>
+          <div class="reward-desc">
+            <p>Ton nom figurera sur le mur des soutiens fondateurs de notre site + dans une publication spéciale sur nos réseaux sociaux. Comme ça, tout le monde verra que tu as aidé EventMatch à décoller dès le début !</p>
+          </div>
+          <div class="reward-footer"><span>Livraison : Avril 2027</span><span class="stock-tag">Illimité</span></div>
+        </div>
+      </div>
+
+      <div class="reward-card">
+        <img class="reward-img" src="images/v5_r2_15e.png" alt="Pour 15 € — Dans les coulisses d'EventMatch" />
+        <div class="reward-body">
+          <div class="reward-price">Pour 15 €</div>
+          <div class="reward-title">Dans les coulisses d'EventMatch</div>
+          <button class="reward-btn" onclick="openModal('15 € — Dans les coulisses d\'EventMatch')">+ Choisir</button>
+          <div class="reward-desc">
+            <p>Merci !</p>
+            <p>Ton nom figurera sur notre mur des fondateurs et sur nos réseaux. Tu rejoins aussi notre groupe privé « Coulisses du lancement » pour voter sur nos prochains packs, et tu reçois notre guide PDF « Organiser sa fête à Bruxelles sans rien oublier » + un sticker EventMatch.</p>
+          </div>
+          <div class="reward-footer"><span>Livraison : Avril 2027</span><span class="stock-tag">Illimité</span></div>
+        </div>
+      </div>
+
+      <div class="reward-card">
+        <img class="reward-img" src="images/v5_r3_25e.png" alt="Pour 25 € — Un verre avec nous à la soirée de lancement" />
+        <div class="reward-body">
+          <div class="reward-price">Pour 25 €</div>
+          <div class="reward-title">Un verre avec nous à la soirée de lancement</div>
+          <button class="reward-btn" onclick="openModal('25 € — Un verre avec nous à la soirée de lancement')">+ Choisir</button>
+          <div class="reward-desc">
+            <p>Un tout grand merci !</p>
+            <p>En plus de ton nom sur le mur des fondateurs, du guide PDF et du sticker, on t'invite à notre soirée de lancement à Bruxelles en mars 2027 avec un premier verre offert et un DJ partenaire pour fêter ça avec toute l'équipe.</p>
+          </div>
+          <div class="reward-footer"><span>Livraison : Avril 2027</span><span class="stock-tag">40 disponibles</span></div>
+        </div>
+      </div>
+
+      <div class="reward-card">
+        <img class="reward-img" src="images/v5_r4_40e.png" alt="Pour 40 € — Le duo soirée + le tote-bag EventMatch" />
+        <div class="reward-body">
+          <div class="reward-price">Pour 40 €</div>
+          <div class="reward-title">Le duo soirée + le tote-bag EventMatch</div>
+          <button class="reward-btn" onclick="openModal('40 € — Le duo soirée + le tote-bag EventMatch')">+ Choisir</button>
+          <div class="reward-desc">
+            <p>Quel engagement !</p>
+            <p>Tu reçois tout ce qu'il y a au-dessus, plus deux places avec deux verres offerts pour la soirée de lancement à Bruxelles, et le kit fête EventMatch (notre tote-bag en édition fondateur + le carnet d'organisation) remis en main propre lors de la soirée !</p>
+          </div>
+          <div class="reward-footer"><span>Livraison : Avril 2027</span><span class="stock-tag">30 disponibles</span></div>
+        </div>
+      </div>
+
+      <div class="reward-card">
+        <img class="reward-img" src="images/v5_r5_60e.png" alt="Pour 60 € — Coaching 1h pour ta fête" />
+        <div class="reward-body">
+          <div class="reward-price">Pour 60 €</div>
+          <div class="reward-title">Coaching 1h pour ta fête</div>
+          <button class="reward-btn" onclick="openModal('60 € — Coaching 1h pour ta fête')">+ Choisir</button>
+          <div class="reward-desc">
+            <p>Wow ! Merci !</p>
+            <p>En plus du tote-bag, du guide, du sticker et de ta place à la soirée de lancement, tu profites d'une heure d'appel avec notre coordinatrice pour bâtir le rétroplanning, le budget réaliste et la shortlist de prestataires vérifiés de ta prochaine fête à Bruxelles.</p>
+          </div>
+          <div class="reward-footer"><span>Livraison : Avril 2027</span><span class="stock-tag">25 disponibles</span></div>
+        </div>
+      </div>
+
+      <div class="reward-card">
+        <img class="reward-img" src="images/v5_r6_85e.png" alt="Pour 85 € — Pack Prestataire Fondateur" />
+        <div class="reward-body">
+          <div class="reward-price">Pour 85 €</div>
+          <div class="reward-title">Pack Prestataire Fondateur</div>
+          <button class="reward-btn" onclick="openModal('85 € — Pack Prestataire Fondateur')">+ Choisir</button>
+          <div class="reward-desc">
+            <p>Spécial prestataires bruxellois !</p>
+            <p>Tu obtiens le badge « Prestataire Fondateur » mis en avant dès l'ouverture en avril 2027, un shooting photo pro de ta prestation (salle, traiteur, DJ, bar, déco…) et un accès VIP à notre soirée de lancement pour réseauter avec l'équipe et les premiers clients.</p>
+          </div>
+          <div class="reward-footer"><span>Livraison : Avril 2027</span><span class="stock-tag">20 disponibles</span></div>
+        </div>
+      </div>
+
+      <div class="reward-card">
+        <img class="reward-img" src="images/v5_r7_150e.png" alt="Pour 150 € — 0 % de frais EventMatch sur ta fête" />
+        <div class="reward-body">
+          <div class="reward-price">Pour 150 €</div>
+          <div class="reward-title">0 % de frais EventMatch sur ta fête</div>
+          <button class="reward-btn" onclick="openModal('150 € — 0 % de frais EventMatch sur ta fête')">+ Choisir</button>
+          <div class="reward-desc">
+            <p>C'est trop gentil !</p>
+            <p>Tu reçois le tote-bag, le guide, le sticker, deux places pour la soirée de lancement… et surtout 0 € de frais de coordination EventMatch sur ta prochaine fête à Bruxelles (au lieu de 10 %, soit 250 € à 400 € économisés selon ton pack). Valable 24 mois dès avril 2027.</p>
+          </div>
+          <div class="reward-footer"><span>Livraison : Avril 2027</span><span class="stock-tag">15 disponibles</span></div>
+        </div>
+      </div>
+
+      <div class="reward-card">
+        <img class="reward-img" src="images/v5_r8_300e.png" alt="Pour 300 € — Coordination complète le Jour J" />
+        <div class="reward-body">
+          <div class="reward-price">Pour 300 €</div>
+          <div class="reward-title">Coordination complète le Jour J</div>
+          <button class="reward-btn" onclick="openModal('300 € — Coordination complète le Jour J')">+ Choisir</button>
+          <div class="reward-desc">
+            <p>Tu boostes ton karma !</p>
+            <p>En plus du tote-bag, du sticker et de deux places VIP à la soirée de lancement, notre coordinatrice prépare ta fête de A à Z et est physiquement présente sur place le jour J à Bruxelles pour accueillir tes prestataires et gérer chaque imprévu.</p>
+          </div>
+          <div class="reward-footer"><span>Livraison : Avril 2027</span><span class="stock-tag">8 disponibles</span></div>
+        </div>
+      </div>
+
+      <div class="reward-card">
+        <img class="reward-img" src="images/v5_r9_500e.png" alt="Pour 500 € — Pack Entreprise ou Grande Fête VIP" />
+        <div class="reward-body">
+          <div class="reward-price">Pour 500 €</div>
+          <div class="reward-title">Pack Entreprise ou Grande Fête VIP</div>
+          <button class="reward-btn" onclick="openModal('500 € — Pack Entreprise ou Grande Fête VIP')">+ Choisir</button>
+          <div class="reward-desc">
+            <p>Tu viens de gagner notre reconnaissance éternelle !</p>
+            <p>Pour une soirée d'équipe, un mariage ou une grande fête clé en main à Bruxelles : frais EventMatch offerts, présence complète de notre coordinatrice le jour J, reportage photo par un partenaire, et ton logo mis en avant comme partenaire fondateur sur EventMatch.</p>
+          </div>
+          <div class="reward-footer"><span>Livraison : Avril 2027</span><span class="stock-tag">5 disponibles</span></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    EventMatch · Projet étudiant EPHEC Bruxelles (Groupe 6) · Campagne de crowdfunding 2027 ·
+    <a href="https://youtu.be/kd1aUhBfUBQ" target="_blank" rel="noopener">Vidéo de présentation ↗</a>
+  </footer>
+
+  <div class="modal-bg" id="modalBg" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h3 class="u" id="modalTitle">Contrepartie sélectionnée</h3>
+      <p>Merci pour ton intérêt ! Cette page présente la campagne de crowdfunding <strong>EventMatch</strong> (lancement prévu du 1er février au 3 mars 2027 — aucun paiement n'est débité sur cet aperçu).</p>
+      <button class="btn-cta" type="button" onclick="closeModal()">Fermer</button>
+    </div>
+  </div>
+
+  <script>
+    function playVideo() {
+      const box = document.getElementById('videoBox');
+      box.innerHTML = '<iframe src="https://www.youtube.com/embed/kd1aUhBfUBQ?autoplay=1&rel=0" title="EventMatch — Campagne Crowdfunding Bruxelles" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+    }
+    function openModal(label) {
+      document.getElementById('modalTitle').textContent = label;
+      document.getElementById('modalBg').classList.add('open');
+    }
+    function closeModal() {
+      document.getElementById('modalBg').classList.remove('open');
+    }
+  </script>
+</body>
+</html>
